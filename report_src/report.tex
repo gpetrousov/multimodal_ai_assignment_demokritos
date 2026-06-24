@@ -1,0 +1,353 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Ioannis Petrousov
+% petrousov@gmail.com
+% 2025
+%
+% Custom Latex thesis/report template
+% to be used for English language.
+%
+% Initial compile:
+%     1. xelatex
+%     2. bibtex
+%     3. xelatex
+%     4. xelatex
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[12pt,hitec]{report}
+
+\usepackage{listings}
+\usepackage{csquotes}
+\usepackage{float}
+\usepackage{setspace}
+\setstretch{1.0}
+\usepackage{titlesec}
+
+% Chapter title appearance format
+\titleformat{\chapter}[display]
+{\bfseries\huge}{\chaptertitlename\space}{16pt}{}
+\titlespacing{\chapter}{0pc}{1.5ex plus .1ex minus .2ex}{5pc}
+
+% Section title appearance format
+\titleformat{\section}
+{\bfseries\large}{\thesection}{14pt}{}
+% Source - https://stackoverflow.com/a/26958503
+\renewcommand{\thesection}{\arabic{section}}
+
+% Subsection title appearance format
+\titleformat{\subsection}
+{\bfseries\normalsize}{\thesubsection}{12pt}{}
+
+% Set margins
+\usepackage{geometry}
+\geometry{left=3cm, right=2cm, top=2.5cm, bottom=2.5cm}
+
+% XeLaTeX font selection
+\usepackage{fontspec}
+\usepackage{xltxtra}
+\setmainfont[Mapping=tex-text]{XITS}
+
+% Images and figures support
+\usepackage{graphicx}
+\graphicspath{{images/}}
+
+% Caption customization
+\usepackage{caption}
+\captionsetup[figure]{font=footnotesize,labelfont=footnotesize}
+\usepackage[normalem]{ulem} 
+\DeclareCaptionLabelFormat{label_format}{\uline{#1~#2}} 
+\DeclareCaptionTextFormat{text_format}{\uline{#1}} 
+\DeclareCaptionLabelSeparator{separator_format}{\uline{:~}} 
+\usepackage{subcaption}
+
+\usepackage{xcolor}
+\colorlet{punct}{red!60!black}
+\definecolor{background}{HTML}{EEEEEE}
+\definecolor{delim}{RGB}{20,105,176}
+\colorlet{numb}{magenta!60!black}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2
+}
+\lstset{style=mystyle}
+
+\usepackage{algorithm2e}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{afterpage}
+\newcommand\blankpage{%
+    \null
+    \thispagestyle{empty}%
+    \addtocounter{page}{-1}%
+    \newpage}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks,
+    citecolor=black,
+    filecolor=black,
+    linkcolor=black,
+    urlcolor=black
+}
+
+\usepackage{url}
+\def\UrlBreaks{\do\/\do-\do\.\do\a\do\b\do\c\do\d\do\e\do\f\do\g\do\h\do\i\do\j\do\k\do\l\do\m\do\n\do\o\do\p\do\q\do\r\do\s\do\t\do\u\do\v\do\w\do\x\do\y\do\z\do\A\do\B\do\C\do\D\do\E\do\F\do\G\do\H\do\I\do\J\do\K\do\L\do\M\do\N\do\O\do\P\do\Q\do\R\do\S\do\T\do\U\do\V\do\W\do\X\do\Y\do\Z}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[R]{\thepage}
+
+\fancypagestyle{plain}{%
+    \renewcommand{\headrulewidth}{0pt}
+    \fancyhf{}
+    \fancyfoot[R]{\thepage}%
+}
+
+\newcommand{\HRule}{\rule{\linewidth}{0.5mm}}
+\renewcommand*{\algorithmcfname}{Algorithm}
+\renewcommand\listalgorithmcfname{List of Algorithms}
+
+\usepackage[toc,page]{appendix}
+\usepackage{booktabs}
+\renewcommand{\appendixtocname}{Appendices}
+\renewcommand{\appendixpagename}{Appendices}
+
+\begin{document}
+
+%--- TITLE PAGE ---
+\begin{titlepage}
+\begin{center}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.2\textwidth]{images/program_logo.png}
+\caption*{D.P.M.S.\\ Artificial Intelligence}
+\end{figure}
+
+\begin{center}
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[height=2cm]{images/unipi_logo.png}
+    \end{minipage}%
+    \hfill 
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[height=2cm]{images/demokritos_logo.png}
+    \end{minipage}
+\end{center}
+
+\begin{center}
+\vspace{2cm}
+\HRule \\[0.4cm]
+{\huge Text-to-Video Retrieval for Safety Policy Auditing in Surveillance Footage}
+\HRule \\[0.4cm]
+\end{center}
+
+\href{https://msc-ai.iit.demokritos.gr/en/classes/deep-learning}{Course: Multimodal AI}
+
+\vfill
+\begin{doublespacing}
+{\LARGE Ioannis Petrousov\\}
+{\large contact@petrousoft.com\\}
+\vfill
+{\Large \ifcase\month\or January\or February\or March\or April\or May\or June\or July\or August\or September\or October\or November\or December\fi, \number\year}
+\end{doublespacing}
+\end{center}
+\end{titlepage}
+
+\newpage
+\thispagestyle{empty}
+
+\section*{Declaration on the use of Artificial Intelligence}
+\addcontentsline{toc}{section}{Declaration on the use of Artificial Intelligence}
+
+I hereby declare that generative Artificial Intelligence (AI) tools, specifically Large Language Models (Gemini 3.5 Flash - Standard), were utilized during the preparation of this report. The nature and scope of this assistance are detailed below:
+
+\begin{itemize}
+    \item \textbf{Text Modification and Polishing:} AI assistance was used to refine expressions, correct syntax errors, and smooth technical transitions. The core ideas, literature selection, and methodological descriptions remain entirely my own.
+\end{itemize}
+
+All primary research data, and final analytical conclusions were written entirely through my own engineering work. No section of this report was completely synthesized or fabricated by automated generation platforms.
+
+\vspace{1.5cm}
+
+\newpage
+
+
+% ------------------------------------------------ %
+
+
+\begin{abstract}
+    This report presents a proof-of-concept safety auditor for surveillance footage based on text-to-video retrieval. The system combines Open-CLIP (ViT-B-32) for joint visual-text embedding and ChromaDB for scalable similarity search. The pipeline demonstrates how natural language safety rules such as "people not wearing protective helmets" can be converted into retrieval tasks, flagged in sampled video frames, and summarized with timestamped violation reports.
+\end{abstract}
+
+
+% ------------------------------------------------ %
+
+\section{Introduction}
+
+Automatic monitoring of surveillance footage is increasingly important for public safety, industrial compliance, and smart city infrastructure. In this report, we present a text-to-video retrieval safety auditor that detects policy violations such as improper personal protective equipment or prohibited accessories. The system is designed to interpret natural language policies, sample video frames, and retrieve candidate violation frames using a joint image-text embedding model.
+
+% ------------------------------------------------ %
+
+\section{Background}
+
+\subsection{Text-to-Video Retrieval}
+Text-to-video retrieval is the task of locating video content that semantically matches a natural language query. This differs from classification in that retrieval can be reused for many different queries without retraining. For safety auditing, retrieval makes it possible to handle diverse policies such as "people should not be wearing hats" or "employees must utilize high-visibility apparel" using a unified visual-language model.
+
+\subsection{CLIP and ChromaDB}
+CLIP provides a visual encoder and a text encoder that maps images and text into the same embedding space. ViT-B-32 is chosen for its balance of speed and representational power. ChromaDB is used to index image embeddings and perform cosine similarity searches efficiently, enabling fast retrieval from thousands of sampled video frames.
+
+% ------------------------------------------------ %
+
+\section{System Architecture}
+
+A high-level overview of the system architecture is shown in Figure~\ref{fig:system_pipeline}. The pipeline consists of four main components: video ingestion and frame sampling, embedding and indexing, semantic query generation, and violation detection with reasoning and visualization.
+
+\subsection{Video Ingestion and Frame Sampling}
+The ingestion module captures one frame every 1--2 seconds from the input video using OpenCV. Each sampled frame receives a timestamp and a unique identifier. This discretization reduces the search space while preserving key visual events throughout the footage.
+
+\subsection{Embedding and Indexing}
+Each sampled frame is encoded by the CLIP image encoder into a 512-dimensional feature vector. ChromaDB stores these embeddings along with its timestamp.
+
+\begin{figure}[htpb]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/pipeline.png}
+    \caption{System architecture for the safety auditor. Video frames are sampled, embedded with CLIP, indexed in ChromaDB and visualized in the Jupyter notebook environment.}
+    \label{fig:system_pipeline}
+\end{figure}
+
+\subsection{Semantic Query Layer}
+For the sake of simplicity, the system currently uses a static set of safety-related queries. In a production setting, a policy parser could dynamically generate queries from natural language safety documents. 
+
+\subsection{Violation/Similarity Detection}
+Candidate frames are ranked by cosine similarity to the query embeddings. A threshold is applied to determine whether a frame should be flagged. Flagged frames are grouped by timestamp and presented as a compact summary as shown in Figure~\ref{fig:querying}.
+
+\begin{figure}[htpb]
+    \centering
+    \includegraphics[width=1.0\textwidth]{images/querying.png}
+    \caption{Querying the ChromaDB collection with a natural language safety prompt. The system retrieves the nearest neighbor frame and displays it with its timestamp and similarity score.}
+    \label{fig:querying}
+\end{figure}
+
+
+% ------------------------------------------------ %
+
+\section{Implementation}
+
+\subsection{Frame Extraction}
+The video processing script uses OpenCV to load the video and read frames at fixed intervals. Frames are resized and normalized for the CLIP encoder. In this implementation, we store each frame with its timestamp as metadata.
+
+\subsection{Embedding and Storage}
+Sampled frames are encoded using Open-CLIP ViT-B-32. The resulting vectors are stored in ChromaDB with keys for efficient retrieval. This avoids repeated encoding and enables rapid similarity search for new policies.
+
+\subsection{Notebook Proof-of-Concept}
+The implementation notebook demonstrates the end-to-end proof-of-concept workflow. It begins by loading Open-CLIP ViT-B-32 and preprocessing example images, then evaluates a set of safety-related text prompts such as "a person wearing a protective safety helmet" and "a person without a helmet with exposed hair." The notebook computes image-text similarity scores to validate the CLIP-based retrieval setup.
+
+It then extracts frames from a local surveillance video using OpenCV at fixed intervals, converts sampled frames to RGB, and encodes them with the CLIP image encoder. Embeddings are normalized and stored in an in-memory ChromaDB collection along with timestamp metadata. Retrieval is performed by encoding a text query, searching the ChromaDB collection for the nearest neighbor, and returning the matched frame with its timestamp and similarity distance. The notebook visualizes the matched frame and annotates the query result, illustrating how candidate violation frames can be surfaced from raw footage.
+
+% ------------------------------------------------ %
+
+\section{Evaluation}
+
+\subsection{Proof-of-Concept Scenarios}
+The system was evaluated using industrial surveillance video sequences representing two distinct compliance scenarios: heavy machinery detection ("a yellow construction machine") and facility maintenance monitoring ("a man cleaning the window with pressure cleaner"). Dynamic frames were indexed into the vector space, and target queries were executed to assess the model's cross-modal retrieval capacity under real-world environmental noise.
+
+\subsection{Retrieval Metrics and Semantic Contrast}
+Because the safety auditor operates as a zero-shot retrieval engine rather than a static classifier, evaluation focuses on open-vocabulary semantic alignment rather than traditional classification accuracy matrices. Performance is validated by measuring the \textbf{semantic contrast gap}—the numerical margin between compliant and non-compliant query formulations on an identical target frame.
+
+For instance, when evaluating the frame captured in Figure~\ref{fig:gradcam_heatmap}, the target query ``person operating a yellow construction machine'' yielded a sharp baseline similarity score of $0.3160$. In contrast, executing unrelated baseline safety queries or disjoint descriptions against that same visual vector space yields baseline noise scores hovering below $0.20$. This clear numerical distribution gap proves that the joint embedding space successfully differentiates specialized industrial actions from generic environmental background noise without downstream training or manual annotations.
+
+\subsection{Attribution and Explainability}
+To prevent the framework from operating as an uninterpretable black box, we implement a dual-attribution validation layer to audit the model's internal representations:
+
+\begin{enumerate}
+    \item \textbf{Textual Attribution via Token Ablation:} The semantic influence of individual text tokens was evaluated by measuring the similarity score degradation ($\Delta$) when specific words were removed from the query. As shown in table~\ref{tab:text_attribution}, dropping the action verb ``operating'' caused the sharpest degradation ($\Delta = +0.0527$), confirming the model is anchoring heavily on the dynamic relationship between the worker and the asset. Interestingly, dropping the modifier ``yellow'' slightly increased the score ($\Delta = -0.0116$), indicating that the structural mechanics of the machine dominate the latent representation over minor color palettes.
+
+    \item \textbf{Visual Attribution via Spatial Patch-Occlusion:} Visual explanation was achieved by breaking the retrieved target frame down into a grid of small image patches and passing these individual pixel matrices through the image encoder. Calculating the localized cosine similarity for each patch maps the specific geometric coordinates driving the retrieval decision, producing a spatial heatmap overlay. As demonstrated in Figure~\ref{fig:gradcam_heatmap}, the warm activation zones cleanly map directly over the operator and the core machinery chassis, validating visual compliance.
+\end{enumerate}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1.0\textwidth]{images/heatmap.png}
+    \caption{Visual attribution overlay mapping the model's visual focus directly to the operator and the core industrial equipment chassis for the query ``person operating a yellow construction machine''.}
+    \label{fig:gradcam_heatmap}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Textual Attribution via Token Ablation Analysis (Baseline Score: 0.3160)}
+\label{tab:text_attribution}
+\begin{tabular}{lcc}
+\hline
+\textbf{Dropped Token} & \textbf{New Query Score} & \textbf{Importance Delta ($\Delta$)} \\ \hline
+person                 & 0.3025                   & +0.0135                              \\
+operating              & 0.2633                   & +0.0527                              \\
+a                      & 0.3075                   & +0.0085                              \\
+yellow                 & 0.3275                   & -0.0116                              \\
+construction           & 0.3181                   & -0.0022                              \\
+machine                & 0.3116                   & +0.0044                              \\ \hline
+\end{tabular}
+\end{table}
+
+
+% ------------------------------------------------ %
+
+\subsection{Limitations}
+While the proof-of-concept demonstrates powerful zero-shot retrieval capabilities, several core engineering limitations remain:
+\begin{itemize}
+    \item \textbf{Temporal Discontinuity:} Processing independent, downsampled frame snapshots completely discards the sequential temporal context. Brief, isolated false positives can trigger if transient artifacts mimic a policy violation for a fraction of a second.
+    \item \textbf{Granular Attribute Binding:} The system occasionally struggles with fine-grained binding anomalies (e.g., distinguishing a person \textit{holding} a safety helmet versus \textit{wearing} it).
+    \item \textbf{Domain-Specific Lexicons:} Highly specialized industrial terms or non-standard personal protective equipment types may fall outside Open-CLIP's native pre-training distribution, requiring downstream fine-tuning adapters for specialized applications.
+\end{itemize}
+
+% ------------------------------------------------ %
+
+\section{Discussion}
+
+The deployment of automated text-to-video retrieval architectures over surveillance footage introduces critical data privacy and workplace governance considerations. While these systems streamline compliance by tracking safety policies automatically, continuous automated monitoring carries the inherent risk of excessive employee tracking and data over-collection.
+
+Our proposed pipeline offers a structural avenue for privacy preservation through data minimization. Raw video frames can be processed entirely in-memory and converted immediately into 512-dimensional abstract mathematical vectors inside ChromaDB, the original visual footage can be destroyed instantly. Since these latent vectors model high-level semantic concepts rather than individual facial features, the architecture effectively logs safety events while preventing the persistent storage of identifiable biometric records.
+
+% ------------------------------------------------ %
+
+\section{Future Work and Conclusion}
+
+Future enhancements to scale the pipeline out of the research sandbox include applying parameter-efficient fine-tuning (such as a CLIP-Adapter) on domain-specific industrial data to optimize specialized vocabulary alignment, incorporating temporal aggregation models (e.g., sequence Transformers) to evaluate continuity across sequential frames rather than treating them as isolated snapshots, and chaining a lightweight bounding-box object detection model for spatial post-retrieval validation to robustly verify fine-grained object relationships.
+
+In conclusion, this report presented a text-to-video retrieval proof-of-concept for automated safety policy auditing in surveillance footage. Utilizing Open-CLIP (ViT-B-32) for multi-modal embedding generation and ChromaDB for nearest-neighbor distance mapping, the pipeline demonstrates how natural language compliance rules can be translated directly into open-vocabulary retrieval tasks. The primary strength of the prototype lies in its structural flexibility, allowing operators to execute dynamic safety queries on unlabelled frames without training separate, rigid classifiers. While constrained by temporal discontinuity and the native boundaries of contrastive feature encoders, the framework establishes a viable, privacy-preserving sandbox foundation for intelligent, low-latency workplace monitoring.
+
+% ------------------------------------------------ %
+
+%--- BIBLIOGRAPHY ---
+\clearpage 
+\nocite{*}
+\phantomsection
+\addcontentsline{toc}{chapter}{Bibliography} 
+\begingroup 
+\footnotesize 
+\bibliographystyle{plain}
+\bibliography{refs}
+\endgroup 
+
+\end{document}

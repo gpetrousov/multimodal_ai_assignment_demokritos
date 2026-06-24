@@ -1,0 +1,22 @@
+graph LR
+    classDef data fill:#eceff1,stroke:#607d8b,stroke-width:2px
+    classDef conv fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
+    classDef pool fill:#fff8e1,stroke:#ff8f00,stroke-width:2px
+    classDef fc fill:#f3e5f5,stroke:#6a1b9a,stroke-width:2px
+
+    In(("Input Tensor<br>1, 128, 259")):::data
+
+    Conv1["Conv2D + MaxPool<br>Filters: 32"]:::conv
+    Conv2["Conv2D + MaxPool<br>Filters: 64"]:::conv
+    Conv3["Conv2D + MaxPool<br>Filters: 128"]:::conv
+    Conv4["Conv2D + MaxPool<br>Filters: 256"]:::conv
+
+    Pool["Adaptive Avg Pool"]:::pool
+    Flatten["Flatten Tensor"]:::pool
+
+    FC1("Linear Dense<br>128 Neurons"):::fc
+    FC2("Linear Dense<br>8 Neurons"):::fc
+
+    Out(("Emotion Logits<br>8 Classes")):::data
+
+    In --> Conv1 --> Conv2 --> Conv3 --> Conv4 --> Pool --> Flatten --> FC1 --> FC2 --> Out
