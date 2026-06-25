@@ -4,6 +4,8 @@ Given a policy document, the system detects violations in a video surveillance f
 
 This is highly applicable to smart cities and public cameras or specific factory footage or even police cameras.
 
+Presentation: https://docs.google.com/presentation/d/1DW28UWfK28nR-G_rB0mqrZmNZY3uNZMmDJpCxxdA-fk/edit?usp=sharing
+
 ## PoC
 
 For the PoC, the policy document can be as simple as: "people should not be wearing hats". So the model finds scenes/images in which people wear hats and flags them.
