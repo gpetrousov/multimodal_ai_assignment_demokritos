@@ -1,43 +1,15 @@
 graph TD
     %% Define Styles
-    classDef source fill:#f9f9f9,stroke:#333,stroke-width:2px;
-    classDef module fill:#e1f5fe,stroke:#03a9f4,stroke-width:2px;
-    classDef model fill:#edd1ff,stroke:#7c4dff,stroke-width:2px;
-    classDef database fill:#efebe9,stroke:#8d6e63,stroke-width:2px;
-    classDef ui fill:#e8f5e9,stroke:#4caf50,stroke-width:2px;
+    style Ingestion fill:#f9f9f9,stroke:#333,stroke-width:1px
+    style Inference fill:#edf2f7,stroke:#4a5568,stroke-width:1px
 
-    %% Ingestion Module
-    subgraph Ingestion["1. Ingestion Module (OpenCV)"]
-        A["Raw Video File<br>(23.97 FPS)"] -->|Temporal Downsampling| B["Discrete Frames Array<br>(1 Frame / Interval)"]
+    subgraph Ingestion ["Data Ingestion & Indexing Pipeline"]
+        A["1. Frame Extraction<br>(OpenCV Temporal Sampling)"] --> B["2. Visual Embedding<br>(Open-CLIP Image Encoder)"]
+        B --> C["3. Vector Storage<br>(ChromaDB Indexing)"]
     end
-    class A source; class B module;
 
-    %% Embedding & Indexing
-    subgraph Indexing["2. Embedding & Indexing Module"]
-        B --> C["CLIP Image Encoder<br>(ViT-B/32)"]
-        C -->|512-D Normalized Vector| D[("ChromaDB Index<br>(IDs: frame_0, frame_1, ...)")]
+    subgraph Inference ["Zero-Shot Evaluation Pipeline"]
+        C --> D["4. Ad-Hoc Policy Querying<br>(CLIP Text Encoder Mapping)"]
+        D --> E["5. Vector Distance Retrieval<br>(Cosine Similarity Lookup)"]
+        E --> F["6. Explainability Validation<br>(Token Ablation & Visual Heatmap)"]
     end
-    class C model; class D database;
-
-    %% Query Layer
-    subgraph QueryLayer["3. Semantic Query Layer"]
-        E["Manual Safety Policy Query<br>(e.g., 'a yellow construction machine')"] --> F["CLIP Text Encoder"]
-        F -->|Normalized Text Vector| G["Cosine Similarity Lookup"]
-    end
-    class E source; class F model; class G module;
-
-    %% Connection to database query
-    D -.->|Vector Comparison| G
-
-    %% Evaluation & Presentation
-    subgraph Evaluation["4. Explainability & Evaluation Engine"]
-        G -->|Top Matched Index| H["Ablation Drop-Analysis<br>(Textual Attribution)"]
-        G -->|Top Matched Index| I["Patch-Occlusion Heatmap<br>(Visual Attribution)"]
-    end
-    class H module; class I module;
-
-    %% Output
-    subgraph UI["5. Visualization & Sandbox Dashboard"]
-        H & I --> J["Notebook Display / Matplotlib<br>(Flagged Violations & Attribution)"]
-    end
-    class J ui;

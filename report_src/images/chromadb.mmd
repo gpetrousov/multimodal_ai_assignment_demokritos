@@ -1,0 +1,21 @@
+graph TD
+    %% Define Styles
+    style Ingest fill:#f9f9f9,stroke:#333,stroke-width:1px
+    style ChromaDB fill:#edf2f7,stroke:#4a5568,stroke-width:2px
+    style Output fill:#fff,stroke:#333,stroke-width:1px
+
+    subgraph Ingest ["Data Ingestion Component"]
+        A["Raw Video Frame"] --> B["Open-CLIP ViT Encoder"]
+        B -->|512-d Latent Vector| C[ChromaDB Collection]
+        D["Video Timestamp Metadata"] -->|Binds payload| C
+    end
+
+    subgraph ChromaDB ["In-Memory ChromaDB Collection Object"]
+        C --> E{"Vector Index<br>L2 Distance Search"}
+    end
+
+    subgraph Output ["Query / Retrieval Action"]
+        F["Text Query: 'Yellow Machine'"] --> G["CLIP Text Encoder"]
+        G -->|Text Vector| E
+        E -->|Nearest Neighbor Match| H["Matched Video ID + Timestamp"]
+    end
